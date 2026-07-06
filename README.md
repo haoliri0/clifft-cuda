@@ -10,10 +10,15 @@ For build/setup instructions, see [instruction.md](instruction.md).
 
 for distance-5 magic state cultivation circuits with noise level p=0.1%:
 
-| Tool | processor | power | sampling speed | speed up |
-|-----|-----|-----|-----|-----|
-|Clifft|Xeon(R) Gold 5218R CPU @ 2.10GHz|125 W|~59,800 shots/s|-|
-|Clifft-cuda|NVIDIA RTX PRO 5000|300 W|~1,180,000 shots/s|19.7|
+| Tool | processor | power | threads | sampling speed | speedup over single CPU thread | 
+|-----|-----|-----|-----|-----|-----|
+|Clifft|Xeon(R) Gold 5218R CPU @ 2.10GHz|-|1|~44,500 shots/s|-|
+|Clifft|Xeon(R) Gold 5218R CPU @ 2.10GHz|125 W|40|~727,200 shots/s|16.3x|
+|Clifft-cuda|NVIDIA RTX PRO 5000|300 W|-|~1,180,000 shots/s|26.5x|
+
+Note: We made a mistake before, as we only used one thread when testing Clifft on Clifft|Xeon(R) Gold 5218R CPU. If we utilize all 40 threads, there will be a 16.3x speedup.
+
+So when considering `throughput per watt`, clifft **outperforms** clifft-cuda.
 
 We sampled 100 billion shots in 24 hours and obtained an after-postselection logical error rate of 3.54e-09 (with 51 errors found).
 
