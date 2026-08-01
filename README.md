@@ -18,7 +18,7 @@ for distance-5 magic state cultivation circuits with noise level p=0.1%:
 
 Note: We made a mistake before, as we only used one thread when testing Clifft on Clifft|Xeon(R) Gold 5218R CPU. If we utilize all 40 threads, there will be a 16.3x speedup.
 
-So when considering `throughput per watt`, clifft on Intel Xeon(R) Gold 5218R CPU **outperforms** clifft-cuda on RTX PRO 5000. The main limitation is that the RTX PRO 5000 has relatively low FP64 performance (1.09 TFLOPS), which is only 1/64 of its FP32 performance (70 TFLOPS) and is even lower than that of the Xeon Gold 5218R (1.34 TFLOPS). However, FP32 precision is insufficient for simulating distance-5 cultivation circuits.
+So when considering `throughput per watt`, clifft **outperforms** clifft-cuda. The main limitation is that the RTX PRO 5000 has relatively low FP64 performance (1.09 TFLOPS), which is only 1/64 of its FP32 performance (70 TFLOPS) and is even lower than that of the Xeon Gold 5218R (1.34 TFLOPS). However, FP32 precision is insufficient for simulating distance-5 cultivation circuits.
 
 We sampled 100 billion shots in 24 hours and obtained an after-postselection logical error rate of 3.54e-09 (with 51 errors found).
 
